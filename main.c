@@ -68,6 +68,16 @@ compile(GLenum type, const char *source)
    return shader;
 }
 
+/* libSceSystemService */
+extern int sceSystemServiceLoadExec(const char *path, char *const argv[]);
+
+/* The kernel of the PS4 kills apps that call _exit(). */
+static void
+exit_to_home_screen(void)
+{
+   sceSystemServiceLoadExec("exit", NULL);
+}
+
 int
 main(int argc, char **argv)
 {
@@ -75,6 +85,9 @@ main(int argc, char **argv)
    int fd = open("/dev/console", O_WRONLY);
    dup2(fd, 1);
    dup2(fd, 2);
+
+   /* Registered first, so it runs after the exit handlers of Mesa. */
+   atexit(exit_to_home_screen);
 
    /* The display: the videoout platform is EGL's native one. */
    EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);

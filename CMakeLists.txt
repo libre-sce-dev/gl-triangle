@@ -30,6 +30,7 @@ target_compile_options(gl-triangle PRIVATE -Wall -Werror)
 target_link_libraries(gl-triangle PRIVATE
     PkgConfig::EGL
     PkgConfig::GLESV2
+    SceSystemService
 )
 
 if(ORBIS)
@@ -37,6 +38,16 @@ if(ORBIS)
         TITLE "OpenGL Triangle"
         TITLE_ID BREW95439
         CONTENT_ID IV0000-BREW95439_00-GLTRIANGLE000000
+        ASSETS sce_sys
+        MODULES libEGL.so.1 libGLESv2.so.2 libgallium-${EGL_VERSION}.so libvulkan.so.1
+    )
+endif()
+
+if(PROSPERO)
+    prospero_add_pkg(gl-triangle
+        TITLE "OpenGL Triangle"
+        TITLE_ID BREW55439
+        CONTENT_ID IV0000-BREW55439_00-GLTRIANGLE000000
         ASSETS sce_sys
         MODULES libEGL.so.1 libGLESv2.so.2 libgallium-${EGL_VERSION}.so libvulkan.so.1
     )
