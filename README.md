@@ -8,7 +8,7 @@ to package it with Mesa's libraries.
 
 ## Building
 With the SDK and its libraries from
-[pacbrew](https://github.com/libre-sce-dev/pacbrew/releases):
+[packages-sdk](https://github.com/LibreSCE/packages-sdk#installing):
 
 ```sh
 /opt/libre-sce-sdk/bin/orbis-cmake -S . -B build-ps4
